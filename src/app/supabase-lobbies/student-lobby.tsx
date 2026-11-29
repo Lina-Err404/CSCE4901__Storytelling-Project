@@ -69,55 +69,108 @@ export function StudentLobby({ user }: { user: User }) {
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 px-5 py-8 text-slate-900">
+    /* Storybook royal blue backdrop matching the landing cover and auth screens */
+    <main className="min-h-screen bg-gradient-to-b from-[#153457] via-[#1f4b80] to-[#153457] px-5 py-10 text-[#f2ead9]">
       <div className="mx-auto max-w-xl">
-        <header className="flex items-center justify-between border-b border-slate-200 pb-5">
+        <header className="flex items-center justify-between border-b border-[#c6ae74]/50 pb-5">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-widest text-indigo-700">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#d6be86]">
               Collab Storytelling
             </p>
-            <h1 className="mt-2 text-2xl font-bold">Student lobby</h1>
+            <h1
+              className="mt-1 text-3xl font-semibold text-[#f2ead9]"
+              style={{ fontFamily: "var(--font-story)" }}
+            >
+              Student lobby
+            </h1>
           </div>
-          <button onClick={() => void supabase?.auth.signOut()} className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold">
+          <button
+            type="button"
+            onClick={() => void supabase?.auth.signOut()}
+            className="rounded-lg border border-[#c6ae74] bg-[#f6f0e3] px-3.5 py-2 text-sm font-semibold text-[#17243d] shadow-sm transition hover:bg-[#fffcf7]"
+          >
             Sign out
           </button>
         </header>
 
-        <section className="mt-8 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-          <p className="text-sm text-slate-600">Signed in as {user.email || "student"}</p>
-          <p className="mt-2 break-all font-mono text-xs text-slate-500">Student ID: {user.id}</p>
-          <p className="mt-1 text-xs text-slate-500">Enter the valid class code to join the live lobby.</p>
+        {/* Warm parchment card with explicit deep navy ink for WCAG AAA readability */}
+        <section className="mt-8 rounded-xl border-2 border-[#c6ae74] bg-[#f6f0e3] p-6 text-[#17243d] shadow-2xl sm:p-8">
+          <p className="text-sm font-semibold text-[#17243d]">
+            Signed in as {user.email || "student"}
+          </p>
+          <p className="mt-1.5 break-all font-mono text-xs text-[#42526b]">
+            Student ID: {user.id}
+          </p>
+          <p className="mt-1 text-xs text-[#42526b]">
+            Enter the valid class code to join the live lobby.
+          </p>
 
           {!joined ? (
             <form onSubmit={joinLobby} className="mt-6 space-y-4">
-              <label className="block text-sm font-semibold">
+              <label className="block text-sm font-semibold text-[#17243d]">
                 Lobby code
                 <input
                   required
                   maxLength={6}
                   autoComplete="off"
+                  placeholder="ABC123"
                   value={code}
                   onChange={(event) => setCode(event.target.value.toUpperCase())}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-4 py-3 font-mono uppercase"
+                  className="mt-1.5 w-full rounded-lg border-[1.5px] border-[#9b8a6b] bg-[#fffcf7] px-4 py-3 font-mono text-lg font-bold uppercase tracking-widest text-[#17243d] placeholder:text-[#94a3b8] focus:border-[#1f4b80] focus:outline-none focus:ring-2 focus:ring-[#c6ae74]"
                 />
               </label>
-              {error && <p role="alert" className="text-sm text-rose-700">{error}</p>}
-              <button type="submit" className="w-full rounded-lg bg-indigo-700 px-4 py-3 font-semibold text-white hover:bg-indigo-800">
+
+              {error && (
+                <p
+                  role="alert"
+                  className="rounded-lg border border-[#f87171] bg-[#fef2f2] px-3.5 py-2.5 text-sm font-medium text-[#991b1b]"
+                >
+                  {error}
+                </p>
+              )}
+
+              <button
+                type="submit"
+                className="w-full rounded-lg border border-[#153457] bg-[#1f4b80] px-4 py-3 text-base font-semibold text-[#fffcf7] shadow-sm transition hover:bg-[#153457]"
+              >
                 Join class lobby
               </button>
             </form>
           ) : (
-            <div className="mt-6 border-t border-slate-100 pt-5">
-              <h2 className="text-xl font-bold">Welcome, {joined.displayName}</h2>
-              <p className="mt-2 text-sm text-slate-600">Session: {sessionStatus}</p>
-              <p className="mt-1 text-sm text-slate-600">Live connection: {connection}</p>
-              {error && <p role="alert" className="mt-3 text-sm text-rose-700">{error}</p>}
+            <div className="mt-6 border-t border-[#d6be86] pt-5">
+              <h2
+                className="text-2xl font-bold text-[#17243d]"
+                style={{ fontFamily: "var(--font-story)" }}
+              >
+                Welcome, {joined.displayName}
+              </h2>
+              <div className="mt-3 space-y-1 text-sm text-[#42526b]">
+                <p>
+                  Session: <span className="font-semibold text-[#17243d]">{sessionStatus}</span>
+                </p>
+                <p>
+                  Live connection:{" "}
+                  <span className="font-semibold text-[#17243d]">{connection}</span>
+                </p>
+              </div>
+
+              {error && (
+                <p
+                  role="alert"
+                  className="mt-3 rounded-lg border border-[#f87171] bg-[#fef2f2] px-3.5 py-2.5 text-sm font-medium text-[#991b1b]"
+                >
+                  {error}
+                </p>
+              )}
+
               {sessionStatus === "locked" && (
-                <p className="mt-4 rounded-lg bg-emerald-50 p-3 text-sm font-semibold text-emerald-900">
+                <p className="mt-4 rounded-lg border border-[#86efac] bg-[#f0fdf4] p-3 text-sm font-semibold text-[#166534]">
                   The teacher has started the session.
                 </p>
               )}
+
               <button
+                type="button"
                 onClick={() => {
                   socketRef.current?.disconnect();
                   socketRef.current = null;
@@ -126,7 +179,7 @@ export function StudentLobby({ user }: { user: User }) {
                   setSessionStatus("open");
                   setError("");
                 }}
-                className="mt-5 rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold"
+                className="mt-5 rounded-lg border-[1.5px] border-[#9b8a6b] bg-[#fffcf7] px-4 py-2 text-sm font-semibold text-[#17243d] transition hover:border-[#1f4b80] hover:bg-[#efe6d4]"
               >
                 Leave lobby
               </button>

@@ -31,25 +31,34 @@ async function fetchLobbies(token: string, signal?: AbortSignal): Promise<LobbyO
   return result.lobbies;
 }
 
-// Moved outside the component to prevent recreating these objects on every single keystroke/render
-const LABEL_STYLE: React.CSSProperties = { 
-  display: 'block', 
-  marginBottom: '8px', 
-  fontWeight: 'bold', 
-  fontSize: '15px', 
-  color: '#134780' 
+// High-contrast label styling using deep navy ink on warm parchment (WCAG AAA)
+const LABEL_STYLE: React.CSSProperties = {
+  display: 'block',
+  marginBottom: '8px',
+  fontWeight: 'bold',
+  fontSize: '15px',
+  color: '#17243d',
 };
 
-const INPUT_STYLE: React.CSSProperties = { 
-  width: '100%', 
-  padding: '14px', 
-  borderRadius: '10px', 
-  border: '1px solid #b9a98b', 
-  backgroundColor: '#ffffff',
-  fontSize: '15px', 
+// Shared input/select styling with clear border contrast and dark readable text
+const INPUT_STYLE: React.CSSProperties = {
+  width: '100%',
+  padding: '13px 14px',
+  borderRadius: '10px',
+  border: '1.5px solid #9b8a6b',
+  backgroundColor: '#fffcf7',
+  fontSize: '15px',
   fontFamily: 'inherit',
   boxSizing: 'border-box' as const,
-  color: '#333'
+  color: '#17243d',
+};
+
+// Readable secondary note style so helper copy never inherits light body text
+const HELPER_TEXT_STYLE: React.CSSProperties = {
+  marginTop: '8px',
+  fontSize: '13px',
+  color: '#42526b',
+  lineHeight: '1.4',
 };
 
 export default function StartingPrompt() {
@@ -149,49 +158,103 @@ export default function StartingPrompt() {
   const cannotSubmit = !lobbyId || isSubmitting;
 
   return (
-        <div className="rounded-xl border-[3px] border-[#f4b657] bg-[#f0e8db] p-5 shadow-lg sm:p-7">
-      <h3 style={{ marginTop: 0, marginBottom: '24px', fontSize: '20px', color: '#134780' }}>
+    /* Explicit dark text color prevents inheriting light cream text from globals.css */
+    <div className="rounded-xl border-2 border-[#c6ae74] bg-[#f6f0e3] p-6 text-[#17243d] shadow-xl sm:p-8">
+      <h3
+        style={{
+          marginTop: 0,
+          marginBottom: '20px',
+          fontSize: '22px',
+          fontWeight: 700,
+          color: '#17243d',
+          fontFamily: 'var(--font-story)',
+        }}
+      >
         Assign Starting Prompt
       </h3>
 
+      {/* Inline teacher sign-in fallback styled for high contrast on parchment */}
       {needsSignIn && (
-        <form onSubmit={handleSignIn} style={{ marginBottom: 24 }}>
-          <p>Sign in with your Supabase teacher account.</p>
-          <label htmlFor="prompt-email" style={LABEL_STYLE}>Email</label>
-          <input id="prompt-email" name="email" type="email" autoComplete="username" required style={INPUT_STYLE} />
-          <label htmlFor="prompt-password" style={LABEL_STYLE}>Password</label>
-          <input id="prompt-password" name="password" type="password" autoComplete="current-password" required style={INPUT_STYLE} />
-          <button type="submit" disabled={isLoading}>Sign in to Supabase</button>
+        <form
+          onSubmit={handleSignIn}
+          className="mb-6 space-y-3 rounded-lg border border-[#c6ae74] bg-[#fffcf7] p-4"
+        >
+          <p className="text-sm font-medium text-[#17243d]">
+            Sign in with your Supabase teacher account.
+          </p>
+          <div>
+            <label htmlFor="prompt-email" style={LABEL_STYLE}>Email</label>
+            <input id="prompt-email" name="email" type="email" autoComplete="username" required style={INPUT_STYLE} />
+          </div>
+          <div>
+            <label htmlFor="prompt-password" style={LABEL_STYLE}>Password</label>
+            <input id="prompt-password" name="password" type="password" autoComplete="current-password" required style={INPUT_STYLE} />
+          </div>
+          <button
+            type="submit"
+            disabled={isLoading}
+            className="w-full rounded-lg bg-[#1f4b80] px-4 py-2.5 text-sm font-semibold text-[#fffcf7] transition hover:bg-[#163862] disabled:bg-[#cbd5e1] disabled:text-[#475569]"
+          >
+            Sign in to Supabase
+          </button>
         </form>
       )}
 
-      <div style={{ marginBottom: 24 }}>
+      <div style={{ marginBottom: 22 }}>
         <label htmlFor="prompt-lobby" style={LABEL_STYLE}>Supabase Lobby</label>
-        <select id="prompt-lobby" value={lobbyId} disabled={isLoading || isSubmitting || !lobbies.length}
-          onChange={(event) => { setLobbyId(event.target.value); setSubmitStatus(''); }} style={INPUT_STYLE}>
+        <select
+          id="prompt-lobby"
+          value={lobbyId}
+          disabled={isLoading || isSubmitting || !lobbies.length}
+          onChange={(event) => {
+            setLobbyId(event.target.value);
+            setSubmitStatus('');
+          }}
+          style={{
+            ...INPUT_STYLE,
+            opacity: isLoading || isSubmitting || !lobbies.length ? 0.75 : 1,
+          }}
+        >
           <option value="">{isLoading ? 'Loading lobbies…' : 'Select a lobby'}</option>
           {lobbies.map((lobby) => (
-            <option key={lobby.id} value={lobby.id}>{lobby.name} ({lobby.code})</option>
+            <option key={lobby.id} value={lobby.id}>
+              {lobby.name} ({lobby.code})
+            </option>
           ))}
         </select>
         {!isLoading && (lobbyError || (!needsSignIn && !lobbies.length)) && (
-          <p role="status">{lobbyError || 'No open Supabase lobbies found for this teacher.'}</p>
+          <p
+            role="status"
+            style={{
+              marginTop: '8px',
+              fontSize: '13px',
+              fontWeight: 600,
+              color: lobbyError ? '#b91c1c' : '#42526b',
+            }}
+          >
+            {lobbyError || 'No open Supabase lobbies found for this teacher.'}
+          </p>
         )}
       </div>
 
-      {/* dropdown letting teachers pick if they want to write a prompt, use a random one, or skip it entirely */}
-      <div style={{ marginBottom: '24px' }}>
+      {/* Dropdown letting teachers pick custom, random, or no prompt */}
+      <div style={{ marginBottom: '22px' }}>
         <label htmlFor="prompt-mode" style={LABEL_STYLE}>Prompt Mode</label>
-        <select id="prompt-mode" value={promptType} onChange={(e) => setPromptType(e.target.value)} style={INPUT_STYLE}>
+        <select
+          id="prompt-mode"
+          value={promptType}
+          onChange={(e) => setPromptType(e.target.value)}
+          style={INPUT_STYLE}
+        >
           <option value="custom">Write a Custom Prompt</option>
           <option value="random">Random Prompt</option>
           <option value="none">No Prompt</option>
         </select>
       </div>
 
-      {/* conditional render: only mount the text input area if the teacher selected 'custom' above */}
+      {/* Only mount the custom text area when Prompt Mode is set to 'custom' */}
       {promptType === 'custom' && (
-        <div style={{ marginBottom: '24px' }}>
+        <div style={{ marginBottom: '22px' }}>
           <label htmlFor="prompt-text" style={LABEL_STYLE}>Prompt Text</label>
           <textarea
             id="prompt-text"
@@ -203,18 +266,23 @@ export default function StartingPrompt() {
         </div>
       )}
 
-      {/* dropdown handling how the prompt gets distributed (breakout groups vs the whole class) */}
-      <div style={{ marginBottom: '32px' }}>
+      {/* Dropdown handling classroom vs. breakout group distribution */}
+      <div style={{ marginBottom: '28px' }}>
         <label htmlFor="assignment-type" style={LABEL_STYLE}>Classroom Distribution</label>
-        <select id="assignment-type" value={assignmentType} onChange={(e) => setAssignmentType(e.target.value)} style={INPUT_STYLE}>
+        <select
+          id="assignment-type"
+          value={assignmentType}
+          onChange={(e) => setAssignmentType(e.target.value)}
+          style={INPUT_STYLE}
+        >
           <option value="entire-class">Entire Class (Same Prompt)</option>
           <option value="different-groups">Different Version per Breakout Group</option>
           <option value="randomized">Randomize per Breakout Group</option>
         </select>
-        <p>Random and group options are saved as settings.</p>
+        <p style={HELPER_TEXT_STYLE}>Random and group options are saved as settings.</p>
       </div>
 
-      {/* button that triggers the submit function, disabling itself and greying out while processing */}
+      {/* Primary submit CTA with distinct active and disabled states */}
       <button
         type="button"
         onClick={handlePromptSubmit}
@@ -222,27 +290,31 @@ export default function StartingPrompt() {
         style={{
           width: '100%',
           padding: '14px',
-          backgroundColor: isSubmitting ? '#9ca3af' : '#2f7f6c', 
-          color: 'white',
-          border: 'none',
+          backgroundColor: cannotSubmit ? '#cbd5e1' : '#1f6f5b',
+          color: cannotSubmit ? '#475569' : '#ffffff',
+          border: cannotSubmit ? '1px solid #94a3b8' : '1px solid #165545',
           borderRadius: '10px',
           fontSize: '16px',
           fontWeight: 'bold',
           cursor: cannotSubmit ? 'not-allowed' : 'pointer',
-          transition: 'background-color 0.2s'
+          transition: 'background-color 0.2s',
         }}
       >
         Assign to Classroom
       </button>
 
+      {/* WCAG AA-compliant feedback colors on warm parchment */}
       {submitStatus && (
-        <p role="status" style={{
-          marginTop: '20px',
-          fontWeight: '600',
-          fontSize: '15px',
-          textAlign: 'center',
-          color: submitStatus.includes('Error') ? '#ef4444' : '#10b981'
-        }}>
+        <p
+          role="status"
+          style={{
+            marginTop: '18px',
+            fontWeight: 600,
+            fontSize: '14px',
+            textAlign: 'center',
+            color: submitStatus.includes('Error') ? '#b91c1c' : '#166534',
+          }}
+        >
           {submitStatus}
         </p>
       )}

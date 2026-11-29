@@ -171,11 +171,15 @@ export function StudentLobby({ user }: { user: User }) {
             <Image className={styles.side} src="/assets/Moon_2.svg" alt="" width={69} height={47} />
           </div>
 
-          {error && (
-              <p role="alert" className={styles.tagline}>
-                {error}
-              </p>
-          )}
+          {/* Higher-contrast error alert on the blue join screen */}
+       {error && (
+         <p
+           role="alert"
+           className="mt-3 rounded-lg border border-[#f87171] bg-[#fef2f2] px-4 py-2 text-sm font-semibold text-[#991b1b] shadow-sm"
+         >
+           {error}
+         </p>
+       )}
           <p className={styles.tagline}>Ready for your next story?</p>
           <Image src="/assets/Stars_Element.svg" alt="" width={90} height={34} />
         </main>
@@ -183,58 +187,87 @@ export function StudentLobby({ user }: { user: User }) {
   }
 
   return (
-      <main className="min-h-screen bg-slate-50 px-5 py-8 text-slate-900">
-        <div className="mx-auto max-w-xl">
-          <header className="flex items-center justify-between border-b border-slate-200 pb-5">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-widest text-indigo-700">
-                Collab Storytelling
-              </p>
-              <h1 className="mt-2 text-2xl font-bold">Student lobby</h1>
-            </div>
-            <button
-                onClick={() => void handleSignOut()}
-                className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold"
+    /* Storybook blue backdrop matching the landing cover and auth screens */
+    <main className="min-h-screen bg-gradient-to-b from-[#153457] via-[#1f4b80] to-[#153457] px-5 py-10 text-[#f2ead9]">
+      <div className="mx-auto max-w-xl">
+        <header className="flex items-center justify-between border-b border-[#c6ae74]/50 pb-5">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest text-[#d6be86]">
+              Collab Storytelling
+            </p>
+            <h1
+              className="mt-1 text-3xl font-semibold text-[#f2ead9]"
+              style={{ fontFamily: "var(--font-story)" }}
             >
-              Sign out
-            </button>
-          </header>
+              Student lobby
+            </h1>
+          </div>
+          <button
+            type="button"
+            onClick={() => void handleSignOut()}
+            className="rounded-lg border border-[#c6ae74] bg-[#f6f0e3] px-3.5 py-2 text-sm font-semibold text-[#17243d] shadow-sm transition hover:bg-[#fffcf7]"
+          >
+            Sign out
+          </button>
+        </header>
 
-          <section className="mt-8 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-            <p className="text-sm text-slate-600">Signed in as {user.email || "student"}</p>
-            <p className="mt-2 break-all font-mono text-xs text-slate-500">Student ID: {user.id}</p>
+        {/* Paper card with dark blue ink for WCAG AAA readability */}
+        <section className="mt-8 rounded-xl border-2 border-[#c6ae74] bg-[#f6f0e3] p-6 text-[#17243d] shadow-2xl sm:p-8">
+          <p className="text-sm font-semibold text-[#17243d]">
+            Signed in as {user.email || "student"}
+          </p>
+          <p className="mt-1.5 break-all font-mono text-xs text-[#42526b]">
+            Student ID: {user.id}
+          </p>
 
-            <div className="mt-6 border-t border-slate-100 pt-5">
-              <h2 className="text-xl font-bold">Welcome, {joined.displayName}</h2>
-              <p className="mt-2 text-sm text-slate-600">Session: {sessionStatus}</p>
-              <p className="mt-1 text-sm text-slate-600">Live connection: {connection}</p>
-              {error && (
-                  <p role="alert" className="mt-3 text-sm text-rose-700">
-                    {error}
-                  </p>
-              )}
-              {sessionStatus === "locked" && (
-                  <p className="mt-4 rounded-lg bg-emerald-50 p-3 text-sm font-semibold text-emerald-900">
-                    The teacher has started the session.
-                  </p>
-              )}
-              <button
-                  onClick={() => {
-                    socketRef.current?.disconnect();
-                    socketRef.current = null;
-                    setJoined(null);
-                    setChars(Array(CODE_LENGTH).fill(""));
-                    setConnection("Not connected");
-                    setSessionStatus("open");
-                    setError("");
-                  }}
-                  className="mt-5 rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold"
-              >
-                Leave lobby
-              </button>
+          <div className="mt-6 border-t border-[#d6be86] pt-5">
+            <h2
+              className="text-2xl font-bold text-[#17243d]"
+              style={{ fontFamily: "var(--font-story)" }}
+            >
+              Welcome, {joined.displayName}
+            </h2>
+            <div className="mt-3 space-y-1 text-sm text-[#42526b]">
+              <p>
+                Session:{" "}
+                <span className="font-semibold text-[#17243d]">{sessionStatus}</span>
+              </p>
+              <p>
+                Live connection:{" "}
+                <span className="font-semibold text-[#17243d]">{connection}</span>
+              </p>
             </div>
-          </section>
-        </div>
-      </main>
+            {error && (
+              <p
+                role="alert"
+                className="mt-3 rounded-lg border border-[#f87171] bg-[#fef2f2] px-3.5 py-2.5 text-sm font-medium text-[#991b1b]"
+              >
+                {error}
+              </p>
+            )}
+            {sessionStatus === "locked" && (
+              <p className="mt-4 rounded-lg border border-[#86efac] bg-[#f0fdf4] p-3 text-sm font-semibold text-[#166534]">
+                The teacher has started the session.
+              </p>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                socketRef.current?.disconnect();
+                socketRef.current = null;
+                setJoined(null);
+                setChars(Array(CODE_LENGTH).fill(""));
+                setConnection("Not connected");
+                setSessionStatus("open");
+                setError("");
+              }}
+              className="mt-5 rounded-lg border-[1.5px] border-[#9b8a6b] bg-[#fffcf7] px-4 py-2 text-sm font-semibold text-[#17243d] transition hover:border-[#1f4b80] hover:bg-[#efe6d4]"
+            >
+              Leave lobby
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
   );
 }
