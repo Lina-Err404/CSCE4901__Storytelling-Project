@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -14,35 +13,45 @@ const configurationOptions = [
 
 export default function SessionConfigurationPage() {
   return (
-    <main className="min-h-screen bg-gradient-to-b from-[#080d25] to-[#164b96] text-white flex items-center justify-center p-6">
-      <div className="w-full max-w-4xl rounded-2xl border-2 border-white/80 bg-[#0b1535]/60 p-8 shadow-2xl">
-        
+    /* Storybook royal blue gradient matching the cover and interior routes */
+    <main className="flex min-h-screen items-center justify-center bg-gradient-to-b from-[#153457] via-[#1f4b80] to-[#153457] p-4 sm:p-6">
+      {/* Antique gold outer frame replacing harsh white border */}
+      <div className="w-full max-w-4xl rounded-xl border-2 border-[#c6ae74]/80 bg-[#102644]/55 p-6 shadow-2xl sm:p-8">
         <div className="mb-8">
           <Link
             href="/supabase-lobbies"
-            className="inline-block mb-6 text-white/80 hover:text-white"
+            className="mb-6 inline-flex items-center rounded-lg border border-[#c6ae74] bg-[#f6f0e3] px-3.5 py-2 text-sm font-semibold text-[#17243d] shadow-sm transition hover:bg-[#fffcf7]"
           >
             ← Back to Lobby
           </Link>
 
-          <h1 className="text-4xl font-bold text-center mb-3">
+          <h1
+            className="mb-2 text-center text-3xl font-semibold tracking-wide text-[#f2ead9] sm:text-4xl"
+            style={{ fontFamily: "var(--font-story)" }}
+          >
             Session Configuration
           </h1>
 
-          <p className="text-center text-white/80">
+          <p className="text-center text-sm text-[#d9e0e9] sm:text-base">
             Configure your storytelling activity before starting the session.
           </p>
         </div>
 
-        <div className="space-y-4">
+        {/* High-contrast warm parchment cards for each configuration row */}
+        <div className="space-y-3.5">
           {configurationOptions.map((option) => (
             <div
               key={option.title}
-              className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-xl border border-white/20 bg-white/10 p-5"
+              className="flex flex-col gap-4 rounded-xl border-2 border-[#c6ae74] bg-[#f6f0e3] p-5 text-[#17243d] shadow-md sm:flex-row sm:items-center sm:justify-between"
             >
               <div>
-                <h2 className="text-xl font-semibold">{option.title}</h2>
-                <p className="text-sm text-white/70 mt-1">
+                <h2
+                  className="text-xl font-bold text-[#17243d]"
+                  style={{ fontFamily: "var(--font-story)" }}
+                >
+                  {option.title}
+                </h2>
+                <p className="mt-1 text-sm text-[#42526b]">
                   {option.description}
                 </p>
               </div>
@@ -50,14 +59,16 @@ export default function SessionConfigurationPage() {
               {option.title === "Timer" ? (
                 <Link
                   href="/timer"
-                  className="rounded-lg bg-white px-8 py-3 text-center font-semibold text-[#172c55] hover:bg-gray-200 transition"
+                  className="rounded-lg border border-[#153457] bg-[#1f4b80] px-8 py-2.5 text-center text-sm font-semibold text-[#fffcf7] shadow-sm transition hover:bg-[#153457]"
                 >
                   Set
                 </Link>
               ) : (
+                /* Distinct muted parchment state so disabled options are clearly readable */
                 <button
+                  type="button"
                   disabled
-                  className="rounded-lg bg-white/20 px-8 py-3 font-semibold text-white/60 cursor-not-allowed"
+                  className="cursor-not-allowed rounded-lg border border-[#b9a98b] bg-[#e5dfd3] px-8 py-2.5 text-sm font-semibold text-[#55637a]"
                 >
                   {option.action}
                 </button>
@@ -66,10 +77,12 @@ export default function SessionConfigurationPage() {
           ))}
         </div>
 
+        {/* Disabled primary CTA styled consistently with other disabled actions */}
         <div className="mt-8 text-center">
           <button
+            type="button"
             disabled
-            className="rounded-xl bg-purple-400/60 px-12 py-4 text-lg font-semibold text-white/70 cursor-not-allowed"
+            className="cursor-not-allowed rounded-xl border border-[#94a3b8] bg-[#cbd5e1] px-12 py-3.5 text-base font-bold text-[#475569] shadow-sm"
           >
             Start Session
           </button>

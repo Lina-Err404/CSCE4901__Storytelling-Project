@@ -5,6 +5,7 @@ import type { User } from "@supabase/supabase-js";
 import { SupabaseAuthScreen } from "./auth-screen";
 import { supabase, supabaseConfigurationMissing } from "./supabase-client";
 import { StudentLobby } from "./student-lobby";
+import StartingPrompt from "@/components/StartingPrompt";
 
 type Student = { studentId: string; displayName: string };
 type SchoolClass = { classId: string; name: string };
@@ -483,9 +484,12 @@ export default function Home() {
     { label: "Settings", icon: "⚙" },
   ];
 
+  // High-contrast loading screen on storybook blue
   if (!authReady) {
     return (
-      <main className="p-8 text-sm text-slate-600">Checking sign-in...</main>
+      <main className="flex min-h-screen items-center justify-center bg-gradient-to-b from-[#153457] via-[#1f4b80] to-[#153457] p-8 text-sm font-medium text-[#f2ead9]">
+        Checking sign-in...
+      </main>
     );
   }
   if (!user) {
@@ -505,7 +509,7 @@ export default function Home() {
         {authError && (
           <p
             role="alert"
-            className="fixed bottom-4 left-4 rounded bg-rose-50 p-3 text-sm text-rose-800"
+            className="fixed bottom-4 left-4 rounded-lg border border-[#f87171] bg-[#fef2f2] p-3 text-sm font-semibold text-[#991b1b] shadow-md"
           >
             {authError}
           </p>
@@ -515,20 +519,27 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-900">
+    /* Storybook royal blue workspace with warm parchment sidebar and cards */
+    <main className="min-h-screen bg-gradient-to-b from-[#153457] via-[#1f4b80] to-[#153457] text-[#17243d]">
       <div className="flex min-h-screen">
-        <aside className="hidden w-64 shrink-0 border-r border-slate-200 bg-white p-5 md:flex md:flex-col">
+        {/* Parchment teacher sidebar framed with antique gold */}
+        <aside className="hidden w-64 shrink-0 border-r-2 border-[#c6ae74] bg-[#f6f0e3] p-5 md:flex md:flex-col">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-600 text-2xl text-white">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#c6ae74] bg-[#1f4b80] text-2xl text-[#f2ead9] shadow-sm">
               📖
             </div>
             <div>
-              <p className="font-bold">Collab</p>
-              <p className="text-sm text-slate-500">Storytelling</p>
+              <p
+                className="font-bold text-[#17243d]"
+                style={{ fontFamily: "var(--font-story)" }}
+              >
+                Collab
+              </p>
+              <p className="text-sm text-[#42526b]">Storytelling</p>
             </div>
           </div>
 
-          <p className="mb-3 mt-10 text-xs font-bold uppercase tracking-widest text-slate-400">
+          <p className="mb-3 mt-10 text-xs font-bold uppercase tracking-widest text-[#55637a]">
             Teacher workspace
           </p>
 
@@ -537,59 +548,66 @@ export default function Home() {
               <button
                 key={item.label}
                 onClick={() => setActiveTab(item.label)}
-                className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium transition ${
+                className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-semibold transition ${
                   activeTab === item.label
-                    ? "bg-indigo-50 text-indigo-700"
-                    : "text-slate-600 hover:bg-slate-50"
+                    ? "border border-[#153457] bg-[#1f4b80] text-[#fffcf7] shadow-sm"
+                    : "text-[#17243d] hover:bg-[#ebe1cd]"
                 }`}
               >
                 <span className="text-lg">{item.icon}</span>
                 {item.label}
                 {item.label === "Class Lobby" && (
-                  <span className="ml-auto h-2 w-2 rounded-full bg-emerald-500" />
+                  <span className="ml-auto h-2 w-2 rounded-full bg-[#34d399]" />
                 )}
               </button>
             ))}
           </nav>
 
-          <div className="mt-auto rounded-2xl bg-indigo-50 p-4">
+          <div className="mt-auto rounded-2xl border border-[#c6ae74] bg-[#fffcf7] p-4 shadow-sm">
             <div className="text-xl">🛡️</div>
-            <p className="mt-2 font-semibold text-indigo-950">
+            <p
+              className="mt-2 font-bold text-[#17243d]"
+              style={{ fontFamily: "var(--font-story)" }}
+            >
               A safe space to create
             </p>
-            <p className="mt-1 text-sm leading-5 text-indigo-800">
+            <p className="mt-1 text-sm leading-5 text-[#42526b]">
               Your class, your stories, your rules.
             </p>
           </div>
 
-          <div className="mt-5 flex items-center gap-3 border-t border-slate-100 pt-5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-violet-100 font-bold text-violet-700">
+          <div className="mt-5 flex items-center gap-3 border-t border-[#d6be86] pt-5">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#c6ae74] bg-[#1f4b80] font-bold text-[#f2ead9]">
               T
             </div>
             <div>
-              <p className="text-sm font-semibold">Teacher account</p>
-              <p className="text-xs text-slate-500">Host</p>
+              <p className="text-sm font-semibold text-[#17243d]">Teacher account</p>
+              <p className="text-xs text-[#42526b]">Host</p>
             </div>
           </div>
         </aside>
 
         <section className="min-w-0 flex-1">
-          <header className="flex items-center justify-between border-b border-slate-200 bg-white px-5 py-4 md:px-8">
+          {/* Warm parchment top bar */}
+          <header className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#c6ae74] bg-[#f6f0e3] px-5 py-4 md:px-8">
             <div>
-              <p className="text-sm text-slate-500">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#42526b]">
                 Teacher workspace / {activeTab}
               </p>
-              <h1 className="mt-1 text-xl font-bold md:text-2xl">
+              <h1
+                className="mt-0.5 text-xl font-bold text-[#17243d] md:text-2xl"
+                style={{ fontFamily: "var(--font-story)" }}
+              >
                 {activeTab}
               </h1>
             </div>
             <div className="flex items-center gap-3">
-              <span className="rounded-full bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-700">
+              <span className="rounded-full border border-[#86efac] bg-[#f0fdf4] px-3 py-1.5 text-sm font-semibold text-[#166534]">
                 ● Teacher
               </span>
               <button
                 onClick={handleSignOut}
-                className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold"
+                className="rounded-lg border-[1.5px] border-[#9b8a6b] bg-[#fffcf7] px-3.5 py-2 text-sm font-semibold text-[#17243d] transition hover:border-[#1f4b80] hover:bg-[#efe6d4]"
               >
                 Sign out
               </button>
@@ -600,61 +618,72 @@ export default function Home() {
             {error && (
               <div
                 role="alert"
-                className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800"
+                className="rounded-xl border border-[#f87171] bg-[#fef2f2] px-4 py-3 text-sm font-semibold text-[#991b1b] shadow-sm"
               >
                 {error}
               </div>
             )}
             {loading && (
-              <p role="status" className="text-sm text-slate-500">
+              <p role="status" className="text-sm font-medium text-[#f2ead9]">
                 Connecting to your classroom...
               </p>
             )}
-            {activeTab !== "Class Lobby" ? (
-              <div className="rounded-2xl border border-slate-200 bg-white p-8">
-                <h2 className="text-xl font-bold">{activeTab}</h2>
-                <p className="mt-2 text-slate-600">
+            {activeTab === "Story Sections" ? (
+              <StartingPrompt />
+            ) : activeTab !== "Class Lobby" ? (
+              <div className="rounded-2xl border-2 border-[#c6ae74] bg-[#f6f0e3] p-8 text-[#17243d] shadow-xl">
+                <h2
+                  className="text-2xl font-bold text-[#17243d]"
+                  style={{ fontFamily: "var(--font-story)" }}
+                >
+                  {activeTab}
+                </h2>
+                <p className="mt-2 text-[#42526b]">
                   Switch back to Class Lobby to share the session code and
                   manage students.
                 </p>
                 <button
                   onClick={() => setActiveTab("Class Lobby")}
-                  className="mt-5 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+                  className="mt-5 rounded-xl border border-[#153457] bg-[#1f4b80] px-5 py-2.5 text-sm font-semibold text-[#fffcf7] transition hover:bg-[#153457]"
                 >
                   Return to Class Lobby
                 </button>
               </div>
             ) : (
               <>
-                <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 p-6 text-white shadow-lg md:p-8">
+                {/* Celestial royal blue hero banner replacing bright fuchsia gradient */}
+                <div className="relative overflow-hidden rounded-2xl border-2 border-[#c6ae74] bg-gradient-to-r from-[#102644] via-[#1f4b80] to-[#153457] p-6 text-[#f2ead9] shadow-xl md:p-8">
                   <div className="relative z-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
                     <div className="max-w-xl">
-                      <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
+                      <span className="inline-flex items-center gap-2 rounded-full border border-[#c6ae74]/60 bg-[#153457]/80 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#f3d47d]">
                         ✨ Teacher Host View
                       </span>
-                      <h2 className="mt-4 text-3xl font-bold tracking-tight md:text-4xl">
+                      <h2
+                        className="mt-4 text-3xl font-bold tracking-tight text-[#fffcf7] md:text-4xl"
+                        style={{ fontFamily: "var(--font-story)" }}
+                      >
                         Host a Collaborative Story Session
                       </h2>
-                      <p className="mt-2 text-indigo-100">
+                      <p className="mt-2 text-[#d9e0e9]">
                         Share the class code and start when your students are in
                         the lobby.
                       </p>
                     </div>
 
                     <div className="grid grid-cols-2 gap-3 sm:w-auto">
-                      <div className="rounded-2xl bg-white/15 p-4 backdrop-blur">
-                        <p className="text-xs uppercase tracking-wider text-indigo-100">
+                      <div className="rounded-2xl border border-[#c6ae74]/50 bg-[#102644]/65 p-4 backdrop-blur">
+                        <p className="text-xs uppercase tracking-wider text-[#d6be86]">
                           Joined
                         </p>
-                        <p className="mt-1 text-2xl font-bold">
+                        <p className="mt-1 text-2xl font-bold text-[#fffcf7]">
                           {joinedCount} / {students.length}
                         </p>
                       </div>
-                      <div className="rounded-2xl bg-white/15 p-4 backdrop-blur">
-                        <p className="text-xs uppercase tracking-wider text-indigo-100">
+                      <div className="rounded-2xl border border-[#c6ae74]/50 bg-[#102644]/65 p-4 backdrop-blur">
+                        <p className="text-xs uppercase tracking-wider text-[#d6be86]">
                           Session
                         </p>
-                        <p className="mt-1 text-2xl font-bold">
+                        <p className="mt-1 text-2xl font-bold text-[#fffcf7]">
                           {started ? "Live" : lobby ? "Lobby" : "Idle"}
                         </p>
                       </div>
@@ -662,13 +691,14 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
-                  <label className="flex items-center gap-3 text-sm font-semibold text-slate-700">
+                {/* Classroom selector and creation bar */}
+                <div className="flex flex-col gap-3 rounded-2xl border-2 border-[#c6ae74] bg-[#f6f0e3] p-4 shadow-lg sm:flex-row sm:items-center sm:justify-between">
+                  <label className="flex items-center gap-3 text-sm font-semibold text-[#17243d]">
                     Classroom
                     <select
                       value={classId}
                       onChange={(event) => setClassId(event.target.value)}
-                      className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-900"
+                      className="rounded-xl border-[1.5px] border-[#9b8a6b] bg-[#fffcf7] px-3 py-2 text-sm font-medium text-[#17243d] focus:border-[#1f4b80] focus:outline-none focus:ring-2 focus:ring-[#c6ae74]"
                     >
                       {!classes.length && (
                         <option value="">No classes yet</option>
@@ -686,12 +716,12 @@ export default function Home() {
                       onChange={(event) => setNewClassName(event.target.value)}
                       placeholder="New class name"
                       aria-label="New class name"
-                      className="min-w-0 flex-1 rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                      className="min-w-0 flex-1 rounded-xl border-[1.5px] border-[#9b8a6b] bg-[#fffcf7] px-3 py-2 text-sm text-[#17243d] placeholder:text-[#64748b] focus:border-[#1f4b80] focus:outline-none focus:ring-2 focus:ring-[#c6ae74]"
                     />
                     <button
                       type="submit"
                       disabled={busy || !newClassName.trim()}
-                      className="rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+                      className="rounded-xl border border-[#153457] bg-[#1f4b80] px-4 py-2 text-sm font-semibold text-[#fffcf7] transition hover:bg-[#153457] disabled:cursor-not-allowed disabled:border-[#94a3b8] disabled:bg-[#cbd5e1] disabled:text-[#475569]"
                     >
                       Create class
                     </button>
@@ -699,16 +729,22 @@ export default function Home() {
                 </div>
 
                 <div className="grid gap-6 lg:grid-cols-12">
+                  {/* Lobby code & roster import card */}
                   <div className="space-y-6 lg:col-span-5">
-                    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                    <div className="rounded-2xl border-2 border-[#c6ae74] bg-[#f6f0e3] p-6 shadow-lg">
                       <div className="flex items-center justify-between">
                         <div>
-                          <p className="text-xs font-bold uppercase tracking-wider text-indigo-600">
+                          <p className="text-xs font-bold uppercase tracking-wider text-[#1f4b80]">
                             Session Access
                           </p>
-                          <h3 className="mt-1 text-lg font-bold">Lobby Code</h3>
+                          <h3
+                            className="mt-1 text-lg font-bold text-[#17243d]"
+                            style={{ fontFamily: "var(--font-story)" }}
+                          >
+                            Lobby Code
+                          </h3>
                         </div>
-                        <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
+                        <span className="rounded-full border border-[#c6ae74] bg-[#fffcf7] px-3 py-1 text-xs font-semibold text-[#17243d]">
                           {started
                             ? "Locked"
                             : lobby
@@ -717,11 +753,11 @@ export default function Home() {
                         </span>
                       </div>
 
-                      <div className="mt-5 rounded-2xl border-2 border-dashed border-indigo-200 bg-indigo-50/60 p-5 text-center">
-                        <p className="text-xs font-semibold uppercase tracking-widest text-slate-500">
+                      <div className="mt-5 rounded-2xl border-2 border-dashed border-[#c6ae74] bg-[#fffcf7] p-5 text-center">
+                        <p className="text-xs font-semibold uppercase tracking-widest text-[#42526b]">
                           Students enter this code
                         </p>
-                        <p className="mt-2 font-mono text-3xl font-extrabold tracking-widest text-indigo-700">
+                        <p className="mt-2 font-mono text-3xl font-extrabold tracking-widest text-[#1f4b80]">
                           {lobbyCode}
                         </p>
                       </div>
@@ -730,30 +766,30 @@ export default function Home() {
                         <button
                           onClick={copyCode}
                           disabled={!lobby}
-                          className="rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+                          className="rounded-xl border border-[#153457] bg-[#1f4b80] px-4 py-3 text-sm font-semibold text-[#fffcf7] transition hover:bg-[#153457] disabled:cursor-not-allowed disabled:border-[#94a3b8] disabled:bg-[#cbd5e1] disabled:text-[#475569]"
                         >
                           {copied ? "Copied!" : "Copy Code"}
                         </button>
                         <button
                           onClick={lobby ? closeLobby : createLobby}
                           disabled={busy || !classId}
-                          className="rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+                          className="rounded-xl border-[1.5px] border-[#9b8a6b] bg-[#fffcf7] px-4 py-3 text-sm font-semibold text-[#17243d] transition hover:border-[#1f4b80] hover:bg-[#efe6d4] disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           {lobby ? "Close Lobby" : "Create Lobby"}
                         </button>
                       </div>
 
-                      <div className="mt-5 rounded-xl bg-slate-50 p-4">
-                        <p className="text-sm font-semibold text-slate-800">
+                      <div className="mt-5 rounded-xl border border-[#d6be86]/70 bg-[#fffcf7] p-4">
+                        <p className="text-sm font-semibold text-[#17243d]">
                           Code-based access
                         </p>
-                        <p className="mt-1 text-sm leading-5 text-slate-600">
+                        <p className="mt-1 text-sm leading-5 text-[#42526b]">
                           Only students on your roster with a valid lobby code
                           can join this session.
                         </p>
                       </div>
 
-                      <label className="mt-4 flex cursor-pointer items-center justify-center rounded-xl border border-dashed border-slate-300 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                      <label className="mt-4 flex cursor-pointer items-center justify-center rounded-xl border-2 border-dashed border-[#9b8a6b] bg-[#fffcf7] px-4 py-3 text-sm font-semibold text-[#17243d] transition hover:border-[#1f4b80] hover:bg-[#efe6d4]">
                         Import Roster CSV
                         <input
                           type="file"
@@ -766,32 +802,36 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-7">
-                    <div className="flex flex-col justify-between gap-3 border-b border-slate-100 pb-4 sm:flex-row sm:items-center">
+                  {/* Classroom roster card */}
+                  <div className="rounded-2xl border-2 border-[#c6ae74] bg-[#f6f0e3] p-6 shadow-lg lg:col-span-7">
+                    <div className="flex flex-col justify-between gap-3 border-b border-[#d6be86] pb-4 sm:flex-row sm:items-center">
                       <div>
-                        <p className="text-xs font-bold uppercase tracking-wider text-indigo-600">
+                        <p className="text-xs font-bold uppercase tracking-wider text-[#1f4b80]">
                           Classroom Roster
                         </p>
-                        <h3 className="mt-1 text-lg font-bold">
+                        <h3
+                          className="mt-1 text-lg font-bold text-[#17243d]"
+                          style={{ fontFamily: "var(--font-story)" }}
+                        >
                           Students in This Lobby
                         </h3>
                       </div>
-                      <span className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">
+                      <span className="rounded-xl border border-[#c6ae74] bg-[#fffcf7] px-3 py-1.5 text-xs font-semibold text-[#17243d]">
                         {joinedCount} joined •{" "}
                         {Math.max(students.length - joinedCount, 0)} waiting
                       </span>
                     </div>
 
-                    <div className="mt-4 flex gap-2 border-b border-slate-100 pb-4 text-xs sm:text-sm">
-                      <span className="rounded-lg bg-indigo-50 px-3 py-2 font-semibold text-indigo-700">
+                    <div className="mt-4 flex gap-2 border-b border-[#d6be86] pb-4 text-xs sm:text-sm">
+                      <span className="rounded-lg bg-[#1f4b80] px-3 py-2 font-semibold text-[#fffcf7]">
                         All students ({students.length})
                       </span>
-                      <span className="rounded-lg px-3 py-2 text-slate-500">
+                      <span className="rounded-lg px-3 py-2 font-medium text-[#42526b]">
                         Rostered ({students.length})
                       </span>
                     </div>
 
-                    <div className="mt-2 divide-y divide-slate-100">
+                    <div className="mt-2 divide-y divide-[#d6be86]/60">
                       {students
                         .slice(0, showAll ? students.length : 4)
                         .map((student) => (
@@ -800,7 +840,7 @@ export default function Home() {
                             className="flex items-center justify-between gap-3 py-4"
                           >
                             <div className="flex min-w-0 items-center gap-3">
-                              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-violet-100 font-semibold text-violet-700">
+                              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#c6ae74] bg-[#1f4b80] font-semibold text-[#f2ead9]">
                                 {student.displayName
                                   .trim()
                                   .split(/\s+/)
@@ -809,10 +849,10 @@ export default function Home() {
                                   .join("")}
                               </div>
                               <div className="min-w-0">
-                                <p className="truncate font-semibold">
+                                <p className="truncate font-semibold text-[#17243d]">
                                   {student.displayName}
                                 </p>
-                                <p className="text-sm text-slate-500">
+                                <p className="text-sm text-[#42526b]">
                                   ID: {student.studentId}
                                 </p>
                               </div>
@@ -820,8 +860,8 @@ export default function Home() {
                             <span
                               className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold ${
                                 joinedIds.includes(student.studentId)
-                                  ? "bg-emerald-50 text-emerald-700"
-                                  : "bg-slate-100 text-slate-500"
+                                  ? "border border-[#86efac] bg-[#f0fdf4] text-[#166534]"
+                                  : "border border-[#cbd5e1] bg-[#fffcf7] text-[#42526b]"
                               }`}
                             >
                               {joinedIds.includes(student.studentId)
@@ -834,7 +874,7 @@ export default function Home() {
                                   void kickStudent(student.studentId)
                                 }
                                 disabled={busy}
-                                className="shrink-0 rounded-md border border-rose-200 px-2 py-1 text-xs font-semibold text-rose-700 disabled:opacity-50"
+                                className="shrink-0 rounded-md border border-[#f87171] bg-[#fef2f2] px-2.5 py-1 text-xs font-semibold text-[#991b1b] transition hover:bg-[#fee2e2] disabled:opacity-50"
                                 aria-label={`Remove ${student.displayName} from lobby`}
                               >
                                 Remove
@@ -847,13 +887,13 @@ export default function Home() {
                     {students.length > 4 && (
                       <button
                         onClick={() => setShowAll(!showAll)}
-                        className="mt-3 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                        className="mt-3 w-full rounded-xl border-[1.5px] border-[#9b8a6b] bg-[#fffcf7] px-4 py-3 text-sm font-semibold text-[#17243d] transition hover:border-[#1f4b80] hover:bg-[#efe6d4]"
                       >
                         {showAll ? "Show fewer students" : "View all students"}
                       </button>
                     )}
                     {!students.length && !loading && (
-                      <p className="py-8 text-center text-sm text-slate-500">
+                      <p className="py-8 text-center text-sm text-[#42526b]">
                         No students on the roster yet. Import a CSV to add the
                         class list.
                       </p>
@@ -861,15 +901,21 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:flex-row sm:items-center">
+                {/* Session start & timer controls card */}
+                <div className="flex flex-col justify-between gap-4 rounded-2xl border-2 border-[#c6ae74] bg-[#f6f0e3] p-6 shadow-lg sm:flex-row sm:items-center">
                   <div>
-                    <h3 className="font-bold">Ready to begin?</h3>
-                    <p className="mt-1 text-sm text-slate-500">
+                    <h3
+                      className="text-lg font-bold text-[#17243d]"
+                      style={{ fontFamily: "var(--font-story)" }}
+                    >
+                      Ready to begin?
+                    </h3>
+                    <p className="mt-1 text-sm text-[#42526b]">
                       Start when your class is ready.
                     </p>
                   </div>
                   <div className="flex flex-col gap-2 sm:items-end">
-                    <label className="flex items-center gap-2 text-sm font-medium text-slate-700">
+                    <label className="flex items-center gap-2 text-sm font-semibold text-[#17243d]">
                       Time limit
                       <input
                         type="number"
@@ -883,28 +929,28 @@ export default function Home() {
                           )
                         }
                         disabled={started || timerStarted || busy || !lobby}
-                        className="w-20 rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                        className="w-20 rounded-lg border-[1.5px] border-[#9b8a6b] bg-[#fffcf7] px-3 py-2 text-sm font-semibold text-[#17243d] disabled:bg-[#e5dfd3] disabled:text-[#55637a]"
                         aria-label="Session time limit in minutes"
                       />
                       minutes
                     </label>
                     {timerStarted && remainingSeconds !== null && (
-                      <p className="text-sm font-semibold text-indigo-700" role="timer">
+                      <p className="text-sm font-bold text-[#1f4b80]" role="timer">
                         Time remaining: {Math.floor(remainingSeconds / 60)}:
                         {String(remainingSeconds % 60).padStart(2, "0")}
                         {remainingSeconds === 0 ? " — Time is up" : ""}
                       </p>
                     )}
                     <button
-                    onClick={startSession}
-                    disabled={started || busy || !lobby}
-                    className="rounded-xl bg-indigo-600 px-6 py-3 font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-400"
-                  >
-                    {started
-                      ? "Session started"
-                      : lobby
-                        ? "Start timed story session"
-                        : "Create a lobby first"}
+                      onClick={startSession}
+                      disabled={started || busy || !lobby}
+                      className="rounded-xl border border-[#165545] bg-[#1f6f5b] px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-[#175747] disabled:cursor-not-allowed disabled:border-[#94a3b8] disabled:bg-[#cbd5e1] disabled:text-[#475569]"
+                    >
+                      {started
+                        ? "Session started"
+                        : lobby
+                          ? "Start timed story session"
+                          : "Create a lobby first"}
                     </button>
                   </div>
                 </div>

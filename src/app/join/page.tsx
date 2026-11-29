@@ -49,11 +49,12 @@ export default function JoinPage() {
     };
   }, [router]);
 
+ // Higher-contrast storybook loading screen replacing dark text on dark body
   if (checkingAuth || !user) {
     return (
-        <main className="p-8 text-sm text-slate-600">
-          Checking sign-in...
-        </main>
+      <main className="flex min-h-screen items-center justify-center bg-gradient-to-b from-[#153457] via-[#1f4b80] to-[#153457] p-8 text-sm font-medium text-[#f2ead9]">
+        Checking sign-in...
+      </main>
     );
   }
 
