@@ -106,13 +106,13 @@ export default function Home() {
         setLobby(null);
       }
       setAuthError("");
-      if (event === "SIGNED_IN" || event === "SIGNED_OUT") {
-        setClasses([]);
-        setClassId("");
-        setStudents([]);
-        setJoinedIds([]);
-        setLobby(null);
-      }
+      if (event === "SIGNED_OUT") {
+      setClasses([]);
+      setClassId("");
+      setStudents([]);
+      setJoinedIds([]);
+      setLobby(null);
+    }
       if (!session) {
         setAuthReady(true);
         return;
