@@ -8,7 +8,7 @@ import { AuthScreen } from "./auth-screen";
 import {
   supabase,
   supabaseConfigurationMissing,
-} from "./supabase-lobbies/supabase-client.ts";
+} from "./supabase-lobbies/supabase-client";
 import { StudentLobby } from "./student-lobby";
 import StartingPrompt from "@/components/StartingPrompt";
 

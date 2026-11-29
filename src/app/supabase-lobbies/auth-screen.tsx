@@ -107,7 +107,7 @@ export function SupabaseAuthScreen({
               name="password"
               type="password"
               required
-              minLength={8}
+              minLength={6}
               autoComplete={creatingAccount ? "new-password" : "current-password"}
               className="mt-1.5 w-full rounded-lg border-[1.5px] border-[#9b8a6b] bg-[#fffcf7] px-3.5 py-2.5 text-base font-normal text-[#17243d] placeholder:text-[#64748b] focus:border-[#1f4b80] focus:outline-none focus:ring-2 focus:ring-[#c6ae74]"
             />
